@@ -1,11 +1,48 @@
-# Mijozak (@zakmijo2-dotcom)
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Mijozak&fontSize=70&fontColor=ffffff&fontAlignY=38&desc=Android%20%26%20On-Device%20AI%20Engineer&descAlignY=58&descSize=20" alt="Mijozak banner" />
+</p>
 
-Android and on-device AI engineer building local-first agents, edge language models, and mobile apps.
-My work focuses on autonomous agent runtimes, fine-tuning compact LLMs for low-resource languages, and native Android development with Kotlin and Jetpack Compose.
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=2800&pause=900&color=2EC4B6&center=true&vCenter=true&width=640&lines=Building+AI+agents+that+run+on+your+phone;Fine-tuning+LLMs+for+Tamazight+%2F+Kabyle;Kotlin+%2B+Jetpack+Compose+%2B+Media3;Local-first.+Private.+Fast." alt="Typing intro" />
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=zakmijo2-dotcom&color=2ec4b6&style=flat-square&label=Profile+views" alt="Profile views" />
+  <img src="https://img.shields.io/github/followers/zakmijo2-dotcom?label=Followers&style=flat-square&color=2c5364" alt="Followers" />
+  <img src="https://img.shields.io/badge/Focus-On--Device%20AI-2ec4b6?style=flat-square" alt="Focus" />
+</p>
 
 ---
 
-### Featured Projects
+## About Me
+
+I'm an **Android and on-device AI engineer** building local-first agents, edge language models, and native mobile apps.
+My work focuses on autonomous agent runtimes, fine-tuning compact LLMs for low-resource languages, and permission-safe tool execution on constrained devices.
+
+- Building **Jarvis**, an on-device AI agent for Android
+- Fine-tuning **Qwen2.5** for **Tamazight (Kabyle)**, optimized for Android and Termux
+- Shipping native apps with **Kotlin, Jetpack Compose and Media3**
+- Interested in agent runtimes, sandboxed execution, and edge inference
+
+---
+
+## Tech Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,python,ts,js,git,github,linux,bash,sqlite&theme=dark" alt="Tech stack" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/LLM%20Fine--Tuning-FF6F00?style=for-the-badge&logo=huggingface&logoColor=white" alt="LLM Fine-Tuning" />
+</p>
+
+---
+
+## Featured Projects
 
 | Project | Description | Language | Link |
 |:---|:---|:---:|:---:|
@@ -18,17 +55,33 @@ My work focuses on autonomous agent runtimes, fine-tuning compact LLMs for low-r
 
 ---
 
-### Focus Areas
+## GitHub Statistics
 
-- On-device AI agents and sandboxed tool execution on Android
-- Compact LLMs for low-resource languages (Tamazight / Kabyle)
-- Native Android apps with Kotlin, Jetpack Compose and Media3
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=zakmijo2-dotcom&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="zakmijo2-dotcom GitHub Stats" width="48%" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zakmijo2-dotcom&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" width="48%" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=zakmijo2-dotcom&theme=tokyonight&hide_border=true" alt="GitHub Streak" width="70%" />
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=zakmijo2-dotcom&theme=tokyo-night&hide_border=true&area=true" alt="Contribution activity graph" width="95%" />
+</p>
 
 ---
 
-### GitHub Statistics
+## Contribution Snake
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=zakmijo2-dotcom&show_icons=true&theme=default&hide_border=true" alt="zakmijo2-dotcom GitHub Stats" width="48%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zakmijo2-dotcom&layout=compact&theme=default&hide_border=true" alt="Top Languages" width="48%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zakmijo2-dotcom/zakmijo2-dotcom/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zakmijo2-dotcom/zakmijo2-dotcom/output/github-contribution-grid-snake.svg" />
+    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/zakmijo2-dotcom/zakmijo2-dotcom/output/github-contribution-grid-snake.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" alt="Footer" />
 </p>
