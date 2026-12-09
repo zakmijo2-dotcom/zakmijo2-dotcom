@@ -72,6 +72,19 @@ My work focuses on autonomous agent runtimes, fine-tuning compact LLMs for low-r
 
 ---
 
+## 🎮 Play My Mini Game — HEX CAPTURE
+
+A playable hex-capture game against an AI, built in a **single HTML file** with zero dependencies.
+Capture more hexes than the AI, surround enemy hexes on 3+ sides to steal them, and grab the golden crown hex for **3 points**.
+
+<p align="center">
+  <a href="https://raw.githack.com/zakmijo2-dotcom/zakmijo2-dotcom/main/game/index.html">
+    <img src="https://img.shields.io/badge/▶%20PLAY%20NOW-HEX%20CAPTURE-2ec4b6?style=for-the-badge" alt="Play HEX CAPTURE" />
+  </a>
+</p>
+
+---
+
 ## Trophies
 
 <p align="center">
