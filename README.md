@@ -1,7 +1,7 @@
 # Mijozak (@zakmijo2-dotcom)
 
-Android and on-device AI engineer building local-first coding agents and edge language models.  
-My work focuses on autonomous agent runtimes, fine-tuning compact LLMs for low-resource languages, and securing mobile tool execution on constrained devices.
+Android and on-device AI engineer building local-first agents, edge language models, and mobile apps.
+My work focuses on autonomous agent runtimes, fine-tuning compact LLMs for low-resource languages, and native Android development with Kotlin and Jetpack Compose.
 
 ---
 
@@ -9,18 +9,20 @@ My work focuses on autonomous agent runtimes, fine-tuning compact LLMs for low-r
 
 | Project | Description | Language | Link |
 |:---|:---|:---:|:---:|
-| **Mijoz** | Unified web platform for AI coding agents with embedded Monaco editor, sandboxed execution, and model proxy | Python | [Repository](https://github.com/zakmijo2-dotcom/Mijoz) |
 | **tamazight-llm** | Multilingual Tamazight (Kabyle) LLM fine-tuned from Qwen2.5, optimized for edge inference on Android and Termux | Python | [Repository](https://github.com/zakmijo2-dotcom/tamazight-llm) |
-| **Mijoappp** | On-device Android AI agent built with Kotlin and Jetpack Compose for permission-safe task automation | Kotlin | [Repository](https://github.com/zakmijo2-dotcom/Mijoappp) |
-| **Hermmers-agent** | Security and memory runtime layer for AI coding agents with sandboxed tools and SQLite persistent memory | TypeScript | [Repository](https://github.com/zakmijo2-dotcom/Hermmers-agent) |
-| **Kayno-ai-cli** | Nova: zero-dependency terminal AI coding agent with 60+ model providers and interactive TUI | JavaScript | [Repository](https://github.com/zakmijo2-dotcom/Kayno-ai-cli) |
-| **oh-my-pi-mobile** | Local-first Android port of the oh-my-pi coding agent with native terminal, Git integration, and Keystore encryption | TypeScript | [Repository](https://github.com/zakmijo2-dotcom/oh-my-pi-mobile) |
+| **Jarvis-** | On-device AI agent for Android: autonomous task automation with permission-safe tool execution | Kotlin | [Repository](https://github.com/zakmijo2-dotcom/Jarvis-) |
+| **Mijo-m3u** | Modern IPTV player for Android: M3U, Xtream Codes, EPG, Media3, Compose, PiP and Android TV | Kotlin | [Repository](https://github.com/zakmijo2-dotcom/Mijo-m3u) |
+| **mijoz-agent-suite** | Unified monorepo for AI coding agents: runtime, CLI, and shared packages | TypeScript | [Repository](https://github.com/zakmijo2-dotcom/mijoz-agent-suite) |
+| **Football-app-** | Football app for Android with live sync and hardened backend functions | Kotlin | [Repository](https://github.com/zakmijo2-dotcom/Football-app-) |
+| **My-files-syst-me-** | Universal offline reader and media player for Android: documents, books, comics, video and music | Kotlin | [Repository](https://github.com/zakmijo2-dotcom/My-files-syst-me-) |
 
 ---
 
-### Open Source Contributions
+### Focus Areas
 
-- **[Open-Historia](https://github.com/Open-Historia/open-historia)** (Contributor): Grand strategy simulation platform. Contributed WebGL viewport optimization, touch interaction thresholds, and client-side data streaming improvements.
+- On-device AI agents and sandboxed tool execution on Android
+- Compact LLMs for low-resource languages (Tamazight / Kabyle)
+- Native Android apps with Kotlin, Jetpack Compose and Media3
 
 ---
 
