@@ -72,14 +72,10 @@ My work focuses on autonomous agent runtimes, fine-tuning compact LLMs for low-r
 
 ---
 
-## Contribution Snake
+## Trophies
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zakmijo2-dotcom/zakmijo2-dotcom/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zakmijo2-dotcom/zakmijo2-dotcom/output/github-contribution-grid-snake.svg" />
-    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/zakmijo2-dotcom/zakmijo2-dotcom/output/github-contribution-grid-snake.svg" />
-  </picture>
+  <img src="https://github-profile-trophy.vercel.app/?username=zakmijo2-dotcom&theme=tokyonight&no-frame=true&no-bg=true&column=6&margin-w=8" alt="GitHub trophies" />
 </p>
 
 <p align="center">
