@@ -2,86 +2,249 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEX CAPTURE — by Mijozak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HEXTHRONE 3D — by Mijozak</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: radial-gradient(1200px 800px at 50% -10%, #203a43, #0f2027 60%); color: #e8f6f3; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 12px; }
-  h1 { font-size: clamp(28px, 6vw, 44px); letter-spacing: 4px; background: linear-gradient(90deg,#2ec4b6,#4cc9f0,#f72585); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .sub { opacity: .8; margin: 6px 0 18px; text-align: center; }
-  #hud { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
-  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 10px 18px; text-align: center; min-width: 110px; }
-  .card b { font-size: 24px; display: block; }
-  .you b { color: #2ec4b6; } .ai b { color: #f72585; }
-  #board { display: grid; grid-template-columns: repeat(7, min(11vw, 58px)); gap: 6px; }
-  .cell { aspect-ratio: 1; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: rgba(255,255,255,.10); cursor: pointer; transition: transform .15s, background .2s; display:flex; align-items:center; justify-content:center; font-size: 20px; }
-  .cell:hover { transform: scale(1.08); background: rgba(46,196,182,.35); }
-  .cell.you { background: linear-gradient(135deg,#2ec4b6,#118ab2); cursor: default; }
-  .cell.ai { background: linear-gradient(135deg,#f72585,#b5179e); cursor: default; }
-  .cell.crown { outline: none; filter: drop-shadow(0 0 8px gold); }
-  #msg { margin: 18px 0 10px; font-size: 20px; min-height: 28px; text-align: center; }
-  button { background: linear-gradient(90deg,#2ec4b6,#118ab2); color: #04222b; border: 0; font-weight: 700; font-size: 16px; padding: 12px 28px; border-radius: 999px; cursor: pointer; }
-  button:hover { filter: brightness(1.12); }
-  footer { margin-top: 22px; opacity: .65; font-size: 13px; text-align: center; }
-  a { color: #4cc9f0; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#05070f;font-family:'Segoe UI',system-ui,sans-serif;color:#e8f6f3}
+  #scene{position:fixed;inset:0}
+  #ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:18px 12px}
+  h1{font-size:clamp(26px,6vw,46px);letter-spacing:6px;font-weight:900;background:linear-gradient(90deg,#2ec4b6,#4cc9f0,#f72585);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(76,201,240,.35))}
+  .sub{opacity:.85;text-align:center;margin-top:4px;font-size:14px}
+  #hud{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+  .card{background:rgba(10,18,32,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px 20px;text-align:center;min-width:104px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .card b{font-size:26px;display:block;line-height:1.1}
+  .you b{color:#2ec4b6}.ai b{color:#f72585}
+  #msg{margin-top:auto;font-size:clamp(16px,3.4vw,21px);font-weight:700;text-align:center;background:rgba(10,18,32,.55);backdrop-filter:blur(8px);padding:10px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+  #bar{display:flex;gap:10px;margin-top:12px;pointer-events:auto}
+  button{background:linear-gradient(90deg,#2ec4b6,#118ab2);color:#03222b;border:0;font-weight:800;font-size:15px;padding:12px 26px;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(46,196,182,.35)}
+  button.ghost{background:rgba(255,255,255,.10);color:#e8f6f3;border:1px solid rgba(255,255,255,.2);box-shadow:none}
+  button:active{transform:scale(.97)}
+  footer{margin-top:10px;opacity:.6;font-size:12px}
+  a{color:#4cc9f0}
 </style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
 </head>
 <body>
-  <h1>⬡ HEX CAPTURE</h1>
-  <p class="sub">Capture more hexes than the AI. Surround a hex on 3+ sides to steal it.<br>The golden crown hex is worth <b>3 points</b>.</p>
+<div id="scene"></div>
+<div id="ui">
+  <h1>⬡ HEXTHRONE 3D</h1>
+  <p class="sub">Capture the board. Surround enemy hexes on 3+ sides to steal them.<br>👑 Crown hex = 3 points · Drag to orbit · Scroll / pinch to zoom</p>
   <div id="hud">
     <div class="card you"><span>You</span><b id="scoreYou">0</b></div>
     <div class="card"><span>Moves left</span><b id="moves">25</b></div>
     <div class="card ai"><span>AI</span><b id="scoreAi">0</b></div>
   </div>
-  <div id="board"></div>
   <div id="msg">Your move — tap a hex.</div>
-  <button onclick="reset()">↻ Play again</button>
-  <footer>Built by <a href="https://github.com/zakmijo2-dotcom">Mijozak</a> · Single HTML file · No dependencies</footer>
-<script>
-const N = 7, boardEl = document.getElementById('board');
-let cells = [], turn = 'you', movesLeft = 25, crown = 24;
-const dirs = [[-1,0],[1,0],[0,-1],[0,1],[-1,1],[1,-1]];
-function idx(r,c){ return r*N+c; }
-function neighbors(i){ const r=Math.floor(i/N), c=i%N, out=[];
-  for(const [dr,dc] of dirs){ const nr=r+dr, nc=c+dc; if(nr>=0&&nr<N&&nc>=0&&nc<N) out.push(idx(nr,nc)); } return out; }
-function reset(){
-  cells = Array(N*N).fill(null); movesLeft = 25; turn = 'you';
-  crown = Math.floor(Math.random()*N*N);
-  boardEl.innerHTML = '';
-  for(let i=0;i<N*N;i++){ const d=document.createElement('div'); d.className='cell'+(i===crown?' crown':'');
-    d.textContent = i===crown ? '👑' : ''; d.onclick=()=>play(i); boardEl.appendChild(d); }
-  render('Your move — tap a hex.');
+  <div id="bar">
+    <button onclick="reset()">↻ Play again</button>
+    <button class="ghost" id="camBtn">🎥 Auto-camera: ON</button>
+  </div>
+  <footer>Built by <a href="https://github.com/zakmijo2-dotcom">Mijozak</a> · Three.js WebGL</footer>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const N=7, R=1, H=0.55;
+const container=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+container.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x05070f);
+scene.fog=new THREE.FogExp2(0x05070f,0.016);
+
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,200);
+camera.position.set(0,13,15);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.dampingFactor=0.06;
+controls.maxPolarAngle=Math.PI*0.46; controls.minDistance=8; controls.maxDistance=34;
+controls.target.set(0,0,0); controls.autoRotate=true; controls.autoRotateSpeed=0.55;
+let autoCam=true, idleTimer=null;
+controls.addEventListener('start',()=>{controls.autoRotate=false;clearTimeout(idleTimer);});
+controls.addEventListener('end',()=>{idleTimer=setTimeout(()=>{if(autoCam)controls.autoRotate=true;},3500);});
+document.getElementById('camBtn').onclick=e=>{autoCam=!autoCam;controls.autoRotate=autoCam;
+  e.target.textContent='🎥 Auto-camera: '+(autoCam?'ON':'OFF');};
+
+// Lights
+scene.add(new THREE.AmbientLight(0x8899ff,0.55));
+const sun=new THREE.DirectionalLight(0xffffff,2.4);
+sun.position.set(10,18,8); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-14;sun.shadow.camera.right=14;sun.shadow.camera.top=14;sun.shadow.camera.bottom=-14;
+scene.add(sun);
+const cyanGlow=new THREE.PointLight(0x2ec4b6,60,40); cyanGlow.position.set(-11,5,6); scene.add(cyanGlow);
+const pinkGlow=new THREE.PointLight(0xf72585,60,40); pinkGlow.position.set(11,5,-6); scene.add(pinkGlow);
+
+// Ground + stars + particles
+const ground=new THREE.Mesh(new THREE.CircleGeometry(30,64),
+  new THREE.MeshStandardMaterial({color:0x0a1220,roughness:0.35,metalness:0.65}));
+ground.rotation.x=-Math.PI/2; ground.position.y=-0.62; ground.receiveShadow=true; scene.add(ground);
+
+function makePoints(count,size,color,spread,height){
+  const pos=new Float32Array(count*3);
+  for(let i=0;i<count;i++){pos[i*3]=(Math.random()-0.5)*spread;pos[i*3+1]=Math.random()*height;pos[i*3+2]=(Math.random()-0.5)*spread;}
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const p=new THREE.Points(g,new THREE.PointsMaterial({size,color,transparent:true,opacity:0.85,depthWrite:false}));
+  scene.add(p); return p;
 }
-function steals(i, who){ let s=0; for(const j of neighbors(i)) if(cells[j] && cells[j]!==who){
-  const cnt = neighbors(j).filter(k=>cells[k]===who).length; if(cnt>=3) s++; } return s; }
-function applySteals(i, who){ for(const j of neighbors(i)) if(cells[j] && cells[j]!==who){
-  const cnt = neighbors(j).filter(k=>cells[k]===who).length; if(cnt>=3) cells[j]=who; } }
-function score(who){ return cells.reduce((a,c,i)=>a+(c===who?(i===crown?3:1):0),0); }
+const stars=makePoints(900,0.09,0xaaccff,140,60); stars.position.y=8;
+const dust=makePoints(350,0.07,0x2ec4b6,34,9);
+
+// Materials
+const MAT={
+  empty:new THREE.MeshStandardMaterial({color:0x1b2a44,roughness:0.32,metalness:0.75,emissive:0x0a1830,emissiveIntensity:0.6}),
+  you:new THREE.MeshStandardMaterial({color:0x0e7c72,roughness:0.22,metalness:0.55,emissive:0x2ec4b6,emissiveIntensity:0.85}),
+  ai:new THREE.MeshStandardMaterial({color:0x8f0f52,roughness:0.22,metalness:0.55,emissive:0xf72585,emissiveIntensity:0.85}),
+  crown:new THREE.MeshStandardMaterial({color:0x8a6508,roughness:0.18,metalness:0.9,emissive:0xffc300,emissiveIntensity:0.9}),
+};
+const hexGeo=new THREE.CylinderGeometry(R*0.92,R*0.98,H,6);
+const gemGeo=new THREE.OctahedronGeometry(0.34);
+const crownGeo=new THREE.ConeGeometry(0.42,0.75,6);
+
+let cells=[], meshes=[], gems=[], crownMesh=null, crown=24, turn='you', movesLeft=25;
+const board=new THREE.Group(); scene.add(board);
+const dirs=[[-1,0],[1,0],[0,-1],[0,1],[-1,1],[1,-1]];
+const idx=(r,c)=>r*N+c;
+function neighbors(i){const r=Math.floor(i/N),c=i%N,out=[];
+  for(const[dr,dc]of dirs){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<N&&nc>=0&&nc<N)out.push(idx(nr,nc));}return out;}
+function hexPos(r,c){const x=(c-(N-1)/2)*R*1.74+(r%2?R*0.87:0)-R*0.43;
+  const z=(r-(N-1)/2)*R*1.5; return new THREE.Vector3(x,0,z);}
+
+const anims=[];
+function animateMesh(mesh,toY,dur=0.45,spin=0){
+  anims.push({mesh,fromY:mesh.position.y,toY,t:0,dur,spin,fromRot:mesh.rotation.y});
+}
+function burst(pos,color){
+  const count=42,posArr=new Float32Array(count*3),vel=[];
+  for(let i=0;i<count;i++){posArr.set([pos.x,pos.y+0.5,pos.z],i*3);
+    vel.push(new THREE.Vector3((Math.random()-0.5)*4,Math.random()*4.5+1.5,(Math.random()-0.5)*4));}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(posArr,3));
+  const p=new THREE.Points(g,new THREE.PointsMaterial({size:0.14,color,transparent:true,opacity:1,depthWrite:false}));
+  scene.add(p); anims.push({burst:p,vel,t:0,dur:0.85});
+}
+
+window.reset=function(){
+  board.clear(); cells=Array(N*N).fill(null); meshes=[]; gems=[];
+  movesLeft=25; turn='you'; crown=Math.floor(Math.random()*N*N);
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const i=idx(r,c),p=hexPos(r,c);
+    const m=new THREE.Mesh(hexGeo,i===crown?MAT.crown:MAT.empty);
+    m.position.copy(p); m.rotation.y=Math.PI/6;
+    m.castShadow=true;m.receiveShadow=true;m.userData.i=i;
+    board.add(m); meshes.push(m);
+    const gem=new THREE.Mesh(gemGeo,new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.1,metalness:0.2,emissive:0xffffff,emissiveIntensity:0}));
+    gem.position.set(p.x,1.05,p.z); gem.visible=false; gem.castShadow=true;
+    board.add(gem); gems.push(gem);
+    m.position.y=-3.2; animateMesh(m,0,0.55+Math.random()*0.35);
+  }
+  const cp=hexPos(Math.floor(crown/N),crown%N);
+  crownMesh=new THREE.Mesh(crownGeo,new THREE.MeshStandardMaterial({color:0xffd60a,roughness:0.15,metalness:1,emissive:0xffaa00,emissiveIntensity:1.1}));
+  crownMesh.position.set(cp.x,1.25,cp.z); crownMesh.castShadow=true; board.add(crownMesh);
+  render('Your move — tap a hex.');
+};
+
+function steals(i,who){let s=0;for(const j of neighbors(i))if(cells[j]&&cells[j]!==who){
+  if(neighbors(j).filter(k=>cells[k]===who).length>=3)s++;}return s;}
+function applySteals(i,who){for(const j of neighbors(i))if(cells[j]&&cells[j]!==who){
+  if(neighbors(j).filter(k=>cells[k]===who).length>=3){cells[j]=who;paint(j,true);}}}
+function score(who){return cells.reduce((a,c,i)=>a+(c===who?(i===crown?3:1):0),0);}
+function paint(i,flip=false){
+  const who=cells[i];
+  meshes[i].material=i===crown?MAT.crown:MAT[who];
+  const gem=gems[i]; gem.visible=true;
+  gem.material.emissive.set(who==='you'?0x2ec4b6:0xf72585);
+  gem.material.emissiveIntensity=1.6; gem.material.color.set(who==='you'?0x9ff5ea:0xffb3d9);
+  animateMesh(meshes[i],0.28,0.35,flip?Math.PI*2:0);
+  setTimeout(()=>animateMesh(meshes[i],0,0.4),190);
+  burst(meshes[i].position,who==='you'?0x2ec4b6:0xf72585);
+}
 function play(i){
-  if(turn!=='you' || cells[i] || movesLeft<=0) return;
-  cells[i]='you'; applySteals(i,'you'); movesLeft--;
-  if(!checkEnd()){ turn='ai'; render('AI is thinking…'); setTimeout(aiMove, 450); } else render(endMsg());
+  if(turn!=='you'||cells[i]||movesLeft<=0)return;
+  cells[i]='you';paint(i);applySteals(i,'you');movesLeft--;
+  if(checkEnd())render(endMsg());
+  else{turn='ai';render('AI is thinking…');setTimeout(aiMove,620);}
 }
 function aiMove(){
-  let best=-1, bestVal=-1;
-  for(let i=0;i<N*N;i++){ if(cells[i]) continue;
-    let v = steals(i,'ai')*2 + neighbors(i).filter(j=>cells[j]==='ai').length + (i===crown?4:0) + Math.random()*1.5;
-    if(v>bestVal){ bestVal=v; best=i; } }
-  if(best>=0){ cells[best]='ai'; applySteals(best,'ai'); movesLeft--; }
-  turn='you'; render(checkEnd()?endMsg():'Your move — tap a hex.');
+  let best=-1,bestVal=-1;
+  for(let i=0;i<N*N;i++){if(cells[i])continue;
+    let v=steals(i,'ai')*2.2+neighbors(i).filter(j=>cells[j]==='ai').length+(i===crown?4.5:0)+Math.random()*1.4;
+    if(v>bestVal){bestVal=v;best=i;}}
+  if(best>=0){cells[best]='ai';paint(best);applySteals(best,'ai');movesLeft--;}
+  turn='you';render(checkEnd()?endMsg():'Your move — tap a hex.');
 }
-function checkEnd(){ return movesLeft<=0 || cells.every(c=>c); }
-function endMsg(){ const y=score('you'), a=score('ai');
-  return y>a?`🏆 You win ${y} – ${a}!` : a>y?`🤖 AI wins ${a} – ${y}. Rematch?` : `🤝 Draw ${y} – ${a}.`; }
+function checkEnd(){return movesLeft<=0||cells.every(c=>c);}
+function endMsg(){const y=score('you'),a=score('ai');
+  if(y>a){burst(new THREE.Vector3(0,2,0),0xffd60a);burst(new THREE.Vector3(-4,2,2),0x2ec4b6);burst(new THREE.Vector3(4,2,-2),0x4cc9f0);}
+  return y>a?`🏆 You win ${y} – ${a}!`:a>y?`🤖 AI wins ${a} – ${y}. Rematch?`:`🤝 Draw ${y} – ${a}.`;}
 function render(msg){
-  [...boardEl.children].forEach((d,i)=>{ d.className='cell'+(cells[i]?' '+cells[i]:'')+(i===crown?' crown':''); });
-  document.getElementById('scoreYou').textContent = score('you');
-  document.getElementById('scoreAi').textContent = score('ai');
-  document.getElementById('moves').textContent = movesLeft;
-  document.getElementById('msg').textContent = msg;
+  document.getElementById('scoreYou').textContent=score('you');
+  document.getElementById('scoreAi').textContent=score('ai');
+  document.getElementById('moves').textContent=movesLeft;
+  document.getElementById('msg').textContent=msg;
 }
-reset();
+
+// Picking (tap, not drag)
+const ray=new THREE.Raycaster(), pointer=new THREE.Vector2();
+let downPos=null;
+renderer.domElement.addEventListener('pointerdown',e=>{downPos=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!downPos)return;
+  const dx=e.clientX-downPos[0],dy=e.clientY-downPos[1];downPos=null;
+  if(dx*dx+dy*dy>36)return;
+  pointer.x=(e.clientX/innerWidth)*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(pointer,camera);
+  const hit=ray.intersectObjects(meshes)[0];
+  if(hit)play(hit.object.userData.i);
+});
+
+// Post-processing bloom
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.75,0.65,0.72);
+composer.addPass(bloom);
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);
+});
+
+const clock=new THREE.Clock();
+function loop(){
+  requestAnimationFrame(loop);
+  const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
+  for(let k=anims.length-1;k>=0;k--){const a=anims[k];a.t+=dt;const p=Math.min(a.t/a.dur,1);
+    const ease=1-Math.pow(1-p,3);
+    if(a.burst){const arr=a.burst.geometry.attributes.position;
+      for(let i=0;i<a.vel.length;i++){a.vel[i].y-=7*dt;
+        arr.setXYZ(i,arr.getX(i)+a.vel[i].x*dt,arr.getY(i)+a.vel[i].y*dt,arr.getZ(i)+a.vel[i].z*dt);}
+      arr.needsUpdate=true;a.burst.material.opacity=1-p;
+      if(p>=1){scene.remove(a.burst);anims.splice(k,1);}continue;}
+    a.mesh.position.y=a.fromY+(a.toY-a.fromY)*ease;
+    if(a.spin)a.mesh.rotation.y=a.fromRot+a.spin*ease;
+    if(p>=1)anims.splice(k,1);}
+  gems.forEach((g,i)=>{if(g.visible){g.rotation.y+=dt*2.2;g.position.y=1.05+Math.sin(t*2.4+i)*0.09;}});
+  if(crownMesh){crownMesh.rotation.y+=dt*1.6;crownMesh.position.y=1.25+Math.sin(t*2)*0.14;}
+  dust.rotation.y+=dt*0.02; stars.rotation.y+=dt*0.004;
+  cyanGlow.intensity=55+Math.sin(t*1.7)*14;
+  pinkGlow.intensity=55+Math.cos(t*1.5)*14;
+  controls.update(); composer.render();
+}
+reset(); loop();
 </script>
 </body>
 </html>
